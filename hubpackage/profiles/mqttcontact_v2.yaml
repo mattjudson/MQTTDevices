@@ -9,7 +9,7 @@ components:
       - id: partyvoice23922.refresh
         version: 1
     categories:
-      - name: ContactSensor
+      - name: Contact
 preferences:
   - title: "Subscribe Topic"
     name: subTopic

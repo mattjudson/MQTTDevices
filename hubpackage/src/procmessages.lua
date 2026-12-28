@@ -227,24 +227,11 @@ local function process_message(topic, msg)
             device:emit_event(capabilities.switchLevel.level(numvalue))
             
             if device:supports_capability_by_id('switch') then
-            
-              if (device.preferences.format == 'json') and ((device.preferences.jsonelementsw ~= nil) and (device.preferences.jsonelementsw ~= 'xxxxx')) then
-              
-                local swvalue = getJSONElement(device.preferences.jsonelementsw, msg)
-                if tostring(swvalue) == device.preferences.switchon then
-                  device:emit_event(capabilities.switch.switch('on'))
-                elseif tostring(swvalue) == device.preferences.switchoff then
-                  device:emit_event(capabilities.switch.switch('off'))
-                end
-            
-              elseif device.preferences.swlink then
-                if numvalue > 0 then
-                  device:emit_event(capabilities.switch.switch('on'))
-                else
-                  device:emit_event(capabilities.switch.switch('off'))
-                end
+              if numvalue > 0 then
+                device:emit_event(capabilities.switch.switch('on'))
+              else
+                device:emit_event(capabilities.switch.switch('off'))
               end
-              
             end
             
           else
@@ -384,13 +371,8 @@ local function process_message(topic, msg)
             device:emit_event(capabilities.carbonDioxideMeasurement.carbonDioxide(value))
           end
           
-        -- Following was updated 12/26
         elseif dtype == 'Text' then
-          if device.preferences and device.preferences.allowRepeat == true then
-            device:emit_event(cap_text.text(value, {state_change = true}))
-          else
-            device:emit_event(cap_text.text(value))
-          end
+          device:emit_event(cap_text.text(value))
           
         elseif dtype == 'Numeric' then
         
